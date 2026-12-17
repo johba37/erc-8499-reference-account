@@ -50,13 +50,18 @@ class LocalVM(PragueVM):
     _state_class = LocalState
 
 
-def local_chain(chain_id=31337, *, verifier=True):
+def local_evm(chain_id=31337, *, verifier=True):
     backend = PyEVMBackend(vm_configuration=((0, LocalVM if verifier else PragueVM),))
     # eth-tester creates a new chain class for each backend. Set both CHAINID and RPC.
     type(backend.chain).chain_id = chain_id
     endpoints = {**API_ENDPOINTS, "eth": {**API_ENDPOINTS["eth"], "chainId": lambda *_: chain_id}}
     w3 = Web3(EthereumTesterProvider(EthereumTester(backend), api_endpoints=endpoints))
     w3.eth.default_account = w3.eth.accounts[0]
+    return w3
+
+
+def local_chain(chain_id=31337, *, verifier=True):
+    w3 = local_evm(chain_id, verifier=verifier)
     spec = artifact("AccountFactory")
     factory = w3.eth.contract(abi=spec["abi"], bytecode=spec["bytecode"]["object"])
     tx = factory.constructor().transact({"gas": 3_000_000})

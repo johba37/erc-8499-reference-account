@@ -19,7 +19,7 @@ def derive(seed, labels):
     return node[32:]
 
 
-class Signer:
+class DerivedKeys:
     def __init__(self, words, passphrase=""):
         english = Mnemonic("english")
         words = english.expand(" ".join(words.split()))
@@ -28,13 +28,17 @@ class Signer:
         self._seed = english.to_seed(words, passphrase)
 
     def _key(self, number, index):
-        return MLDSA65PrivateKey.from_seed_bytes(derive(self._seed, path(number, index)))
+        return MLDSA65PrivateKey.from_seed_bytes(derive(self._seed, self.path(number, index)))
 
     def public_key(self, number, index):
         return self._key(number, index).public_key().public_bytes_raw()
 
     def identifier(self):
         return derive(self._seed, ["SLIP-0021", "Wallet identifier"])[:4].hex()
+
+
+class Signer(DerivedKeys):
+    path = staticmethod(path)
 
     def public_account(self, number, count):
         if count < 1:

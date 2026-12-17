@@ -6,3 +6,19 @@ optimizer = true
 optimizer_runs = 200
 bytecode_hash = "none"
 cbor_metadata = false
+
+[profile.pace]
+src = "pace/contracts"
+test = "pace/test"
+out = "out/pace"
+cache_path = "cache/pace"
+via_ir = true
+auto_detect_remappings = false
+remappings = [
+  "local-pace/=pace/contracts/",
+  "pace/=lib/pace/src/",
+  "pace-reference/=lib/pace/reference/src/",
+  "pace-lean/=lib/pace/implementations/lean-account/src/",
+  "@openzeppelin/contracts/=lib/pace/lib/openzeppelin-contracts/contracts/",
+  "@account-abstraction/contracts/=lib/pace/lib/account-abstraction/contracts/",
+]
