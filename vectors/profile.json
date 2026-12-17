@@ -1,0 +1,64 @@
+{
+  "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art",
+  "passphrase": "",
+  "wallet_id": "e43d47b6",
+  "factory": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+  "accounts": [
+    {
+      "account": 0,
+      "address": "0x16D61a1b56250406221578689596623b6F452eec",
+      "init_code_hash": "0x0630dfd207cd60718402ffb9c43073d5e34e032a205d368f46f040bb92c54ab8",
+      "keys": [
+        {
+          "path": [
+            "SLIP-0028",
+            "60",
+            "0",
+            "erc-8499/mldsa65-v1",
+            "ML-DSA-65",
+            "0",
+            "seed"
+          ],
+          "seed": "0x9fa660d316d6e0db5b08a86982d2633db37809999817bd77ef767266e3b71884",
+          "public_key_sha256": "90ff95450f76c08816b37dbdb9029af23a187f2b336c21aade8216043bc2fd7c",
+          "key_hash": "0x9dc7399b852289bf3954651b8d5bde6057614de590ee64b4f4f297d3dd9f6221"
+        },
+        {
+          "path": [
+            "SLIP-0028",
+            "60",
+            "0",
+            "erc-8499/mldsa65-v1",
+            "ML-DSA-65",
+            "1",
+            "seed"
+          ],
+          "seed": "0xb05c92f17b02365aeb876bf2bdbb739777fd17d23173c34e46ccfc4523368065",
+          "public_key_sha256": "37ca66846dae072289987fd25fc0fc93e8902c1de4adfe77d782ddb1f008ba7e",
+          "key_hash": "0xa8b89a9583db7b65a3cfd53af1ed92f06b474fbe5c2b434b943be7940884b1ed"
+        }
+      ]
+    },
+    {
+      "account": 1,
+      "address": "0x5ebbf5B1FF28BD8B8Ce664D5d0898a6D033D8724",
+      "init_code_hash": "0x1105c8b1ab7712e8beeac43ededb7e326531d2b1c9f90c62c40766d8a4394f14",
+      "keys": [
+        {
+          "path": [
+            "SLIP-0028",
+            "60",
+            "1",
+            "erc-8499/mldsa65-v1",
+            "ML-DSA-65",
+            "0",
+            "seed"
+          ],
+          "seed": "0x5f0495de5e28b605b3b1ca697dc07d30d5cf8b50a4ddf00a6e574b3b02905db6",
+          "public_key_sha256": "e10f694e69a85abccb78cdc407845d6755239b7cdb584bd5b282269aa2dedcf9",
+          "key_hash": "0x3f8217528307bfd37f6acdb36cc99cf1bf14e75a422a5b507a597a9008e2d1b3"
+        }
+      ]
+    }
+  ]
+}

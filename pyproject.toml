@@ -1,0 +1,24 @@
+[project]
+name = "erc-8499-reference-account"
+version = "0.1.0"
+description = "Local ML-DSA-65 smart account and recovery example for draft ERC-8499"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "cryptography>=49,<52",
+  "eth-abi>=6,<7",
+  "eth-utils>=5,<7",
+  "eth-tester==0.14.0b1",
+  "mnemonic==0.21",
+  "py-evm==0.12.1b1",
+  "web3>=7.16,<8",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100

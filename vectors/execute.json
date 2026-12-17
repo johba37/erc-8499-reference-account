@@ -1,0 +1,12 @@
+{
+  "type": "erc-8499/mldsa65-v1",
+  "chain_id": 31337,
+  "account": 0,
+  "address": "0x16D61a1b56250406221578689596623b6F452eec",
+  "nonce": 0,
+  "key_index": 0,
+  "action": "execute",
+  "target": "0x1111111111111111111111111111111111111111",
+  "value": 1000000000000000,
+  "data": "0x"
+}

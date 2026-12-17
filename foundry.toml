@@ -1,0 +1,8 @@
+[profile.default]
+src = "contracts"
+solc = "0.8.33"
+evm_version = "prague"
+optimizer = true
+optimizer_runs = 200
+bytecode_hash = "none"
+cbor_metadata = false
