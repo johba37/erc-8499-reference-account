@@ -34,6 +34,7 @@ class Network:
         self.implementation = self.deploy("PaceAccount", *args)
         self.factory = self.deploy("PaceFactory", self.implementation.address, self.auth.address)
         self.successor = self.deploy("Successor", *args)
+        self.trusted_implementations = (self.implementation.address, self.successor.address)
 
     def transact(self, fn):
         receipt = self.eth.wait_for_transaction_receipt(fn.transact({"gas": 12_000_000}))
@@ -73,7 +74,7 @@ class Network:
         ):
             return False
         code = to_checksum_address(self.eth.get_storage_at(address, IMPLEMENTATION_SLOT)[12:])
-        return code in (self.implementation.address, self.successor.address)
+        return code in self.trusted_implementations
 
     def rows(self, address):
         if not self.known_proxy(address):
@@ -146,7 +147,7 @@ class Network:
         if self.entry.functions.getUserOpHash(op).call() != digest:
             raise ValueError("user operation hash mismatch")
         config = self.contract(account.address).functions.getSignerConfig(digest, signature).call()
-        if tuple(config) != (self.auth.address, 0):
+        if tuple(config) != (account.authenticator, 0):
             raise ValueError("invalid admin signature")
         receipt = self.transact(self.entry.functions.handleOps([op], self.eth.accounts[1]))
         events = self.entry.events.UserOperationEvent().process_receipt(receipt, errors=DISCARD)

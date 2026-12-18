@@ -1,5 +1,7 @@
 # ERC-8499 reference account
 
+**[Two-chain PACE recovery test and public vector](pace/lean/README.md)** · Run `make pace-lean-demo` to restore one hybrid account after one chain drops ECDSA.
+
 Can a wallet recover a smart account from its original words after the signing key changes on just one chain? This repository runs that experiment on two local EVMs using ML-DSA-65.
 
 The [ERC-8499 draft](https://github.com/johba37/ERCs/blob/f8b01aec25aa9ede2f0f1e8554e553e3babc64d8/ERCS/erc-8499.md) uses the [SLIP-0028](https://github.com/satoshilabs/slips/pull/2136) script type to select the original key paths and address calculation. Both experimental labels are listed in the [Ethereum account type registry](https://github.com/johba37/ethereum-account-types#registry).
@@ -57,7 +59,7 @@ Each companion invocation recreates the same disposable chain. The last command 
 | Command | What it checks |
 | --- | --- |
 | `make test` | Solidity boundary tests with verifier doubles, then integration tests for both profiles, including PACE discovery, mixed admins and migration |
-| `make check` | All tests plus formatting, lint and a second derivation and signature check using Node.js 24.14+ |
+| `make check` | All tests including the two-chain PACE test, plus formatting, lint and a second derivation and signature check using Node.js 24.14+ |
 | `uv run --locked python -m scripts.vectors` | Regenerates the public fixtures, including new randomized signatures |
 
 Start with [profile.json](vectors/profile.json) for the public mnemonic, paths, input seeds, public key hashes and addresses. The three requests [execute](vectors/execute.json), [rotate](vectors/rotate.json) and [message](vectors/message.json) form one sequence on chain 31337. Verify [the saved authorizations](vectors/signatures.json) against the digests. A fresh signature can differ byte for byte.

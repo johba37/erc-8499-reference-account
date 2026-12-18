@@ -19,6 +19,7 @@ remappings = [
   "pace/=lib/pace/src/",
   "pace-reference/=lib/pace/reference/src/",
   "pace-lean/=lib/pace/implementations/lean-account/src/",
+  "lean-sphincs/=lib/pace/lib/lean-sphincs/evm/src/",
   "@openzeppelin/contracts/=lib/pace/lib/openzeppelin-contracts/contracts/",
   "@account-abstraction/contracts/=lib/pace/lib/account-abstraction/contracts/",
 ]
