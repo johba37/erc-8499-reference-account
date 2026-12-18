@@ -6,6 +6,8 @@ The example follows [ERC-8499 PR #2391](https://github.com/ethereum/ERCs/pull/23
 
 **Local testing only.** Use disposable words and local balances. The example runs real ML-DSA-65 verification in a custom Python-backed EVM precompile at `0x8499`. That address and the factory address are local fixtures. Never deploy or fund this account on a public network.
 
+See also [Same keys, two factories](experiments/lean-restore/), a separate Lean Account test of recovery before deployment.
+
 ## Run the experiment
 
 Install [Foundry](https://getfoundry.sh/) and [uv](https://docs.astral.sh/uv/). The first build downloads Solidity 0.8.33 and the locked Python dependencies. Use Python 3.12 or 3.13.

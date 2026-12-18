@@ -1,0 +1,39 @@
+forge Version: 1.9.0
+Commit SHA: 6056c5845d34205a83cf7108042adb137325c9df
+Build Timestamp: 2026-11-02T20:28:32.434285913Z (1793651312)
+Build Profile: dist
+Compiling 37 files with Solc 0.8.33
+Solc 0.8.33 finished in 15.41s
+Compiler run successful!
+
+Ran 1 test for test/Restore.t.sol:RestoreTest
+[PASS] testSameKeysIndexZero() (gas: 39475956)
+Logs:
+  FrameHelper             0xc185B9e3e20744787b06CC197EBa416bC83E3c55
+  UniversalAccountFactory 0x00504a6CaB80d793a60EEE0ad406D86C9baAEe88
+  LeanAccount             0xcFbA37505Aa389e919E64B021a3EeE41ce96cb30
+  EntryPoint          0x433709009B8330FDa32311DF1C2AFA402eD8D009
+  LeanSphincs         0x7d958f195d9198f6C7baEd30e4b440Afa33aC80e
+  LeanSphincsVerifier 0x67c3c9Cd3BcEBE23660B1cff2899E2b4557b6D87
+  EcdsaVerifier       0xA6b86020C152cD8a5AEB81c599b3d6993E1B2c11
+  Skipped LeanAccountWith4337: no EntryPoint v0.9
+  Earlier factory: 0x00504a6CaB80d793a60EEE0ad406D86C9baAEe88
+  FrameHelper             0xB9a833174ae41396dA27837A7204ABf21F3161Ca
+  UniversalAccountFactory 0x63a7df216925153a05D7dEE46b20fcA58D02cBc3
+  LeanAccount             0x78ffC9e135197eBa15E49aEdeFF06843EAe368Eb
+  EntryPoint          0x433709009B8330FDa32311DF1C2AFA402eD8D009
+  LeanSphincs         0x7d958f195d9198f6C7baEd30e4b440Afa33aC80e
+  LeanSphincsVerifier 0x7866f1D939bCb0FD32e61762aE7f99090E32B5E0
+  EcdsaVerifier       0x0DdB9b0137405910e5f69682EC0b275e73acbafc
+  Skipped LeanAccountWith4337: no EntryPoint v0.9
+  Later factory: 0x63a7df216925153a05D7dEE46b20fcA58D02cBc3
+  Single leanSPHINCS
+  Later prediction, empty: 0x2bAeC7E7FEf7BB8fC846108ac7a9A1ca609CD532
+  Earlier prediction, funded: 0x44B9EB8E7F396c494B7b8ea184eFb5ACd0220cD9
+  ECDSA + leanSPHINCS
+  Later prediction, empty: 0xB2363daBa19965F4A3D89a8813c3599a0162C0a9
+  Earlier prediction, funded: 0xe10D372A440121bc06e22bFe8374503c4D4a07d6
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.54ms (3.79ms CPU time)
+
+Ran 1 test suite in 15.09ms (4.54ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
