@@ -2,7 +2,9 @@
 
 Can a wallet recover a smart account from its original words after the signing key changes on just one chain? This repository runs that experiment on two local EVMs using ML-DSA-65.
 
-The [ERC-8499 draft](https://github.com/johba37/ERCs/blob/f8b01aec25aa9ede2f0f1e8554e553e3babc64d8/ERCS/erc-8499.md) uses the [SLIP-0028](https://github.com/satoshilabs/slips/pull/2136) script type to select the original key paths and address calculation. Both experimental labels are listed in the [Ethereum account type registry](https://github.com/johba37/ethereum-account-types#registry).
+**[PQ default account experiment](default_account/README.md)** · Run `make default-demo` to reproduce a proposed leanSPHINCS address using the default code in EIP-8141 PR #12975. Its label is unregistered and its address rules are experimental.
+
+The [ERC-8499 draft](https://github.com/ethereum/ERCs/blob/899c3000c277870836e9985f36102da250c09cb4/ERCS/erc-8499.md) uses the [SLIP-0028](https://github.com/satoshilabs/slips/pull/2136) script type to select the original key paths and address calculation. The two ML-DSA-65 labels below are listed in the [Ethereum account type registry](https://github.com/johba37/ethereum-account-types#registry).
 
 | Script type | Initial account | Recovery example |
 | --- | --- | --- |

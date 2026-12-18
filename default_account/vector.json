@@ -1,0 +1,48 @@
+{
+  "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art",
+  "passphrase": "",
+  "keys": [
+    {
+      "path": [
+        "SLIP-0028",
+        "60",
+        "0",
+        "example.org/pq-v1",
+        "erc-8499/lean-sphincs-v1",
+        "0",
+        "seed"
+      ],
+      "seed": "0x103b1c5308b67c3d4236e30fc432e7a3a99406a23510ab51af48992631f69202",
+      "publicKey": "0xe1c245b20dd6a7ee9b7352a17ce73aa184994728c5c6c41c692eed3c6958d001a86640d2"
+    },
+    {
+      "path": [
+        "SLIP-0028",
+        "60",
+        "0",
+        "example.org/pq-v1",
+        "erc-8499/lean-sphincs-v1",
+        "1",
+        "seed"
+      ],
+      "seed": "0xfe427b38a74b27894f19343d362fcb2c6e6bf0f3f1c6cb612bfef4fea53dd225",
+      "publicKey": "0x45ca9708c8270915b6535c5d02a8ab027fce06941b059199f954097c5c9808e4302cbcab"
+    }
+  ],
+  "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+  "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "verifier": "0x00000000000000000000000000000000000081a3",
+  "keySlot": "0x4cf110af0614b7abfdf5bfd60516d2af6541bc1d8bea938b4179b8d8c495c500",
+  "initialWords": [
+    "0x00000000000000000000000000000000000081a324e1c245b20dd6a7ee9b7352",
+    "0xa17ce73aa184994728c5c6c41c692eed3c6958d001a86640d200000000000000"
+  ],
+  "initcode": "0x7f00000000000000000000000000000000000081a324e1c245b20dd6a7ee9b73527f4cf110af0614b7abfdf5bfd60516d2af6541bc1d8bea938b4179b8d8c495c500557fa17ce73aa184994728c5c6c41c692eed3c6958d001a86640d2000000000000007f4cf110af0614b7abfdf5bfd60516d2af6541bc1d8bea938b4179b8d8c495c50155618141a7",
+  "initcodeHash": "0x7bf139d8768807165bfb786f9ead30e407e0e08cf19b06dc0273fe0e9a1e7bf5",
+  "address": "0xCC2DAA61831Dd890E7A6892D11492C60f294BE9D",
+  "expectedCode": "0xef01010000000000000000000000000000000000008141",
+  "rotatedWords": [
+    "0x00000000000000000000000000000000000081a32445ca9708c8270915b6535c",
+    "0x5d02a8ab027fce06941b059199f954097c5c9808e4302cbcab00000000000000"
+  ]
+}
