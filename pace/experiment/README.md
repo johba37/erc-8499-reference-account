@@ -41,6 +41,8 @@ The scanner starts with test words, configured labels and public chain data. It 
 
 ## Registration and privacy
 
+The [deployment event design draft](deployment-event.md) describes the recovery flow, includes a test vector and outlines the privacy trade-offs.
+
 The experimental tag is Keccak-256 of the 32-byte SLIP-0021 secret at the following application path.
 
 ```text

@@ -8,7 +8,7 @@ The example follows [ERC-8499 PR #2391](https://github.com/ethereum/ERCs/pull/23
 
 ## Compare recovery strategies
 
-Run `make experiment` to compare script-specific derivation, a shared PACE label and a shared label with a deployment event. The [experiment](pace/experiment/README.md) tests independent wallets, funded addresses without code, rotation, migration and a hybrid admin. See the [measured results](pace/experiment/results.md).
+Run `make experiment` to compare script-specific derivation, a shared PACE label and a shared label with an [optional deployment event](pace/experiment/deployment-event.md). The [experiment](pace/experiment/README.md) tests independent wallets, funded addresses without code, rotation, migration and a hybrid admin. See the [measured results](pace/experiment/results.md).
 
 ## Import an account with a replacement phrase
 
