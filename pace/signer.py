@@ -8,7 +8,8 @@ from eth_utils import keccak
 from wallet.profile import SCHEME, raw, uint
 from wallet.signer import DerivedKeys
 
-TYPE = "erc-8499/pace-mldsa65-v1"
+TYPE = "pace-mldsa65-v1"
+SIGNING_DOMAIN = "erc-8499/pace-mldsa65-v1"
 NONCE_KEY = int.from_bytes(keccak(text="accountactors.shared")[:24], "big")
 DOMAIN = keccak(
     text="EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"
@@ -35,7 +36,12 @@ class Account:
         return keccak(
             encode(
                 ["bytes32", "uint256", "address", "bytes32"],
-                [keccak(text=TYPE + "/message"), uint(self.chain_id), self.address, message_hash],
+                [
+                    keccak(text=SIGNING_DOMAIN + "/message"),
+                    uint(self.chain_id),
+                    self.address,
+                    message_hash,
+                ],
             )
         )
 
@@ -112,7 +118,8 @@ class Call:
 def acceptance_hash(previous, incoming):
     return keccak(
         encode(
-            ["bytes32", "bytes32", "bytes32"], [keccak(text=TYPE + "/accept"), previous, incoming]
+            ["bytes32", "bytes32", "bytes32"],
+            [keccak(text=SIGNING_DOMAIN + "/accept"), previous, incoming],
         )
     )
 

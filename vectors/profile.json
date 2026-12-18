@@ -6,57 +6,57 @@
   "accounts": [
     {
       "account": 0,
-      "address": "0x16D61a1b56250406221578689596623b6F452eec",
-      "init_code_hash": "0x0630dfd207cd60718402ffb9c43073d5e34e032a205d368f46f040bb92c54ab8",
+      "address": "0x97dDF08F5387548004F429642a2E8FF540f42fa0",
+      "init_code_hash": "0x1facb90bacbf61745591491268f48f7156af6b81ade5d5aaa763e9737536db10",
       "keys": [
         {
           "path": [
             "SLIP-0028",
             "60",
             "0",
-            "erc-8499/mldsa65-v1",
+            "mldsa65-v1",
             "ML-DSA-65",
             "0",
             "seed"
           ],
-          "seed": "0x9fa660d316d6e0db5b08a86982d2633db37809999817bd77ef767266e3b71884",
-          "public_key_sha256": "90ff95450f76c08816b37dbdb9029af23a187f2b336c21aade8216043bc2fd7c",
-          "key_hash": "0x9dc7399b852289bf3954651b8d5bde6057614de590ee64b4f4f297d3dd9f6221"
+          "seed": "0x3607a3f883476a9e941a7a2f63af5d04db4f750722d02423d45336973724b885",
+          "public_key_sha256": "a42e7b65ed5a5823dafcebe88e8727856d3faa92eac410a1a6e763e0444abb2e",
+          "key_hash": "0xca8482c5f9b513e4729d54cafe30a423eb76d2313c500e4b9a3b874ef7dbb630"
         },
         {
           "path": [
             "SLIP-0028",
             "60",
             "0",
-            "erc-8499/mldsa65-v1",
+            "mldsa65-v1",
             "ML-DSA-65",
             "1",
             "seed"
           ],
-          "seed": "0xb05c92f17b02365aeb876bf2bdbb739777fd17d23173c34e46ccfc4523368065",
-          "public_key_sha256": "37ca66846dae072289987fd25fc0fc93e8902c1de4adfe77d782ddb1f008ba7e",
-          "key_hash": "0xa8b89a9583db7b65a3cfd53af1ed92f06b474fbe5c2b434b943be7940884b1ed"
+          "seed": "0x4215f04713ac099c28d1806ce5d3e208381f6977d7d8490f223eb0deb2c91ce2",
+          "public_key_sha256": "8360f00d5d370b0fa7c9390423c045594a03eb58b7038830dbc225f52a0a5b99",
+          "key_hash": "0xd4be0330e4a7a00bca33c11a3b2bc475d1345d065fc40b3d4d6411c84bc4aab1"
         }
       ]
     },
     {
       "account": 1,
-      "address": "0x5ebbf5B1FF28BD8B8Ce664D5d0898a6D033D8724",
-      "init_code_hash": "0x1105c8b1ab7712e8beeac43ededb7e326531d2b1c9f90c62c40766d8a4394f14",
+      "address": "0x5067663c4b1f5bcBc970f87809C815E8f816458F",
+      "init_code_hash": "0x425c5f43dd5fc4186438834f83a4c9eba42876764644cada54ee4c6cb33f969b",
       "keys": [
         {
           "path": [
             "SLIP-0028",
             "60",
             "1",
-            "erc-8499/mldsa65-v1",
+            "mldsa65-v1",
             "ML-DSA-65",
             "0",
             "seed"
           ],
-          "seed": "0x5f0495de5e28b605b3b1ca697dc07d30d5cf8b50a4ddf00a6e574b3b02905db6",
-          "public_key_sha256": "e10f694e69a85abccb78cdc407845d6755239b7cdb584bd5b282269aa2dedcf9",
-          "key_hash": "0x3f8217528307bfd37f6acdb36cc99cf1bf14e75a422a5b507a597a9008e2d1b3"
+          "seed": "0x589ef09f47ada6c7ab5c0251ab7bea07626cc426ef67d1ef1b8b1ea919186aea",
+          "public_key_sha256": "e50725ed0b8473f2521fe33210bc58a6e3f5af10560a2136613d64683ba60615",
+          "key_hash": "0xeb93eef99f2f5d56aed27b6a944912998f1643863c91ce4f2c8812752aded561"
         }
       ]
     }

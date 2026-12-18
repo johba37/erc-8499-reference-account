@@ -16,7 +16,7 @@ function derive(labels) {
 }
 assert.equal(derive(['SLIP-0021', 'Wallet identifier']).toString('hex').slice(0, 8), profile.wallet_id);
 const keys = profile.accounts.map(account => account.keys.map((vector, i) => {
-  const path = ['SLIP-0028', '60', String(account.account), 'erc-8499/mldsa65-v1', 'ML-DSA-65', String(i), 'seed'];
+  const path = ['SLIP-0028', '60', String(account.account), 'mldsa65-v1', 'ML-DSA-65', String(i), 'seed'];
   assert.deepEqual(vector.path, path);
   const input = derive(path);
   assert.deepEqual(input, raw(vector.seed));
@@ -32,6 +32,7 @@ const keys = profile.accounts.map(account => account.keys.map((vector, i) => {
 }));
 for (const action of ['execute', 'rotate', 'message']) {
   const req = require('../vectors/' + action + '.json');
+  assert.equal(req.type, 'mldsa65-v1');
   const {key, bytes} = keys[req.account][req.key_index];
   const auth = raw(signatures[action].authorization);
   assert.equal(auth.length, 5261);

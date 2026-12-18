@@ -27,16 +27,16 @@ def test_creation_and_signing_vector(setup):
     net, signer, proxy, account = setup
     assert signer.public_key(0, 0) != Signer(EXAMPLE_WORDS).public_key(0, 0)
     assert (
-        account.actor_id.hex() == "c7653e2ede695760ba1b5f3073b4d4809cadf923e075de9d7b521500844d83c5"
+        account.actor_id.hex() == "0c659145b53196dbf0c6a40d2fde5d534ea036cf7fb99c0fb1bb218397b8dc66"
     )
-    assert account.address == "0x2a6477882b404100AE0fDAfa431D74f302D39eF4"
+    assert account.address == "0xEFb37F3a8B293868985707b661F3761792d63265"
     assert net.create(account.actor_id).address == proxy.address
     assert len(proxy.events.ActorSet.get_logs(from_block=0)) == 1
     assert NONCE_KEY == 0x4C8AB4910CC5820F0A24F35CC863606F3C11F45D877766E4
     call = net.call(account, net.eth.accounts[3])
     assert (
         call.digest(account).hex()
-        == "4c6a5b30af1c2e5bbf540757373457625ccd3adfc9662e1278c165aa0d0dee33"
+        == "6382df9010c836aacea489bd405dbfb87942ef6140c773c4b4e483e397cccd3b"
     )
     signature = signer.sign_call(account, call)
     assert len(signature) == 20 + 1952 + 3309

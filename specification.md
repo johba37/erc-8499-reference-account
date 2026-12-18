@@ -1,16 +1,16 @@
-# Account type `erc-8499/mldsa65-v1`
+# Account type `mldsa65-v1`
 
-This local example pins [ERC-8499 at 5660c2a8](https://github.com/johba37/ERCs/blob/5660c2a88f119a986053963ed3a6f998f3951324/ERCS/erc-8499.md) and [SLIP-0028 at 85f326a](https://github.com/satoshilabs/slips/blob/85f326aef00e06963f42fee38587fd14dbac2db5/slip-0028.md). It uses the account-based path with one stateless scheme, ML-DSA-65. The label is experimental and carries no registry assignment.
+This local example pins [ERC-8499 at f8b01aec](https://github.com/johba37/ERCs/blob/f8b01aec25aa9ede2f0f1e8554e553e3babc64d8/ERCS/erc-8499.md) and [SLIP-0028 at 85f326a](https://github.com/satoshilabs/slips/blob/85f326aef00e06963f42fee38587fd14dbac2db5/slip-0028.md). It uses the account-based path with one stateless scheme, ML-DSA-65. The [experimental registry](https://github.com/johba37/ethereum-account-types#registry) lists this script type as `mldsa65-v1`.
 
 ## Derivation
 
 Use the [BIP-39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) seed, including the optional passphrase, directly as the [SLIP-0021](https://github.com/satoshilabs/slips/blob/master/slip-0021.md) master secret. The example accepts English words. Derive the [SLIP-0027](https://github.com/satoshilabs/slips/blob/master/slip-0027.md) input at these seven labels.
 
 ```json
-["SLIP-0028", "60", "0", "erc-8499/mldsa65-v1", "ML-DSA-65", "0", "seed"]
+["SLIP-0028", "60", "0", "mldsa65-v1", "ML-DSA-65", "0", "seed"]
 ```
 
-The third and sixth labels are the account number and key index. Encode each as decimal ASCII without leading zeroes. The embedded slash is part of one label. Use the final node's 32-byte key as the seed to [FIPS 204](https://doi.org/10.6028/NIST.FIPS.204) ML-DSA-65 key generation. The commitment is Ethereum Keccak-256 of the entire 1,952-byte raw public key. SHA-256 in the vectors is an additional check only.
+The third and sixth labels are the account number and key index. Encode each as decimal ASCII without leading zeroes. Use the final node's 32-byte key as the seed to [FIPS 204](https://doi.org/10.6028/NIST.FIPS.204) ML-DSA-65 key generation. The commitment is Ethereum Keccak-256 of the entire 1,952-byte raw public key. SHA-256 in the vectors is an additional check only.
 
 ## Address
 
@@ -33,6 +33,8 @@ The [CREATE2](https://eips.ethereum.org/EIPS/eip-1014) salt is K0. The construct
 4. Allocate the next new index after the highest used index across all checked chains. The companion refuses allocation if history is unmatched or the next public key is missing. Replacement preserves the account number. Each chain authorizes its own rotation separately. The contract stores commitments, never derivation indices.
 
 ## Signing and verification
+
+Use `mldsa65-v1` for the derivation path and request type. The contract uses the fixed signing domain `erc-8499/mldsa65-v1` for its action tags.
 
 The JSON request carries `type`, `chain_id`, `address`, `account`, `key_index`, `nonce`, `action` and the fields for one action below. Integers are unsigned and require lossless JSON parsing. Bytes use `0x` hex. Addresses are 20 bytes, with the account supplied in checksum form. Derive the address and the requested key locally. For rotation also derive the replacement and check its commitment before signing.
 

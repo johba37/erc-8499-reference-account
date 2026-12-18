@@ -10,7 +10,8 @@ from eth_abi import encode
 from eth_utils import keccak, to_checksum_address
 
 ROOT = Path(__file__).resolve().parents[1]
-TYPE = "erc-8499/mldsa65-v1"
+TYPE = "mldsa65-v1"
+SIGNING_DOMAIN = "erc-8499/mldsa65-v1"
 SCHEME = "ML-DSA-65"
 FACTORY = "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b"
 CREATION_HASH = "b6b789d0d3e79372d3e4081e452051c53c2d3aee3dff24cd4157818c4e4f5350"
@@ -105,7 +106,7 @@ def digest(request: dict) -> bytes:
     uint(request["key_index"])
     fields = ["bytes32", "uint256", "address", "uint256"]
     values = [
-        keccak(text=f"{TYPE}/{action}"),
+        keccak(text=f"{SIGNING_DOMAIN}/{action}"),
         uint(request["chain_id"]),
         raw(request["address"], 20),
         uint(request["nonce"]),

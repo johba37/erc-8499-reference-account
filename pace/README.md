@@ -10,10 +10,10 @@ Run `make pace-demo` from the repository root. The example uses Ethlabs’ [PACE
 
 ## Reproduce the account
 
-This fixture uses the [original derivation procedure](../specification.md) with a distinct script type. The original single-key contract has no upgrade path. Existing accounts keep their addresses and behavior.
+This fixture uses the [original derivation procedure](../specification.md) with a distinct script type. Use `pace-mldsa65-v1` for derivation. The signing domain remains `erc-8499/pace-mldsa65-v1` for messages and replacement proofs.
 
 ```text
-SLIP-0028 / 60 / <account> / erc-8499/pace-mldsa65-v1 / ML-DSA-65 / <key index> / seed
+SLIP-0028 / 60 / <account> / pace-mldsa65-v1 / ML-DSA-65 / <key index> / seed
 ```
 
 The actor ID is Keccak-256 of the 1,952-byte public key. [PaceFactory](contracts/PaceFactory.sol) uses the initial actor ID at key index zero as the CREATE2 salt. The init code is ERC1967Proxy creation code followed by ABI-encoded implementation address and initializer bytes. The initializer sets that actor as the only admin with the local ML-DSA authenticator and scope zero. Replacements leave the proxy address unchanged.
@@ -22,8 +22,8 @@ The actor ID is Keccak-256 of the 1,952-byte public key. [PaceFactory](contracts
 | --- | --- |
 | First phrase | 23 copies of `abandon` followed by `art`, empty passphrase |
 | Account and key indices | 0 and 0 |
-| Initial actor ID | `0xc7653e2ede695760ba1b5f3073b4d4809cadf923e075de9d7b521500844d83c5` |
-| Proxy on chain 31337 | `0x2a6477882b404100AE0fDAfa431D74f302D39eF4` |
+| Initial actor ID | `0x0c659145b53196dbf0c6a40d2fde5d534ea036cf7fb99c0fb1bb218397b8dc66` |
+| Proxy on chain 31337 | `0xEFb37F3a8B293868985707b661F3761792d63265` |
 
 ## What a wallet checks
 

@@ -154,6 +154,7 @@ def test_offline_request_validation(env):
         {"account": 1},
         {"action": "transfer"},
         {"type": "other"},
+        {"type": "erc-8499/mldsa65-v1"},
         {"chain_id": -1},
         {"digest": hex0(bytes(32))},
         {"nonce": True},
