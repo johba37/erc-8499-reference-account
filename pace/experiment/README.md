@@ -6,7 +6,7 @@ Run `make experiment` from the repository root. [Measured results](results.md) i
 
 For the two consecutive addresses under account number 0, the shared label reduced ML-DSA-65 derivations from 8 to 4. Checking every configured factory for undeployed addresses then took 12 predictions with the shared label and 6 with separate labels. These numbers depend on the catalog and scan policy.
 
-**Implication for ERC-8499.** Keep the creation rules available for counterfactual recovery. Support reverse lookup as a separate discovery method. A common signing label needs a cross-wallet allocation rule. The registration event is useful for hybrid accounts, but it links addresses and cannot establish authority.
+**Implication for ERC-8499.** Keep the creation rules available for counterfactual recovery. Support reverse lookup as a separate discovery method. A common signing label needs a cross-wallet allocation rule. The optional event can suggest a signing label for a single-key account or locate a hybrid account. Reusing the ID links addresses publicly. Verify authority separately.
 
 ## What changes between models
 
@@ -41,7 +41,7 @@ The scanner starts with test words, configured labels and public chain data. It 
 
 ## Registration and privacy
 
-The [deployment event design draft](deployment-event.md) describes the recovery flow, includes a test vector and outlines the privacy trade-offs.
+The [deployment event design draft](deployment-event.md) starts with a single-key restore. A separate [test](../../tests/test_experiment.py) uses the event with a type-specific signing label, then checks the admin and sends a payment.
 
 The experimental tag is Keccak-256 of the 32-byte SLIP-0021 secret at the following application path.
 

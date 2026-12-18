@@ -1,29 +1,35 @@
 # An optional deployment event for wallet recovery
 
-*Design draft 0.1 · ERC-8499 and PACE · 18 December 2026*
+*Design draft 0.2 · ERC-8499 and PACE · 18 December 2026*
 
-**Should a wallet publish a discovery ID when it deploys a hybrid account?** The ID lets a second wallet find a candidate address from one recovery phrase. Reusing the ID publicly links every address that advertises it.
+**When Alice restores her phrase in a new wallet, how does it know which key to derive before searching PACE’s `ActorSet` logs?**
 
-## The missing lookup
+## Start with one signing key
 
-Alice’s account requires both an ML-DSA-65 key and a secp256k1 cosigner. PACE records one actor ID for the ordered pair. Alice restores her phrase on a new device. She can derive her own public key, but searching `ActorSet` for that key returns nothing. To compute the group ID she also needs the cosigner’s public data, the authenticators and their order.
+Alice deploys a smart account in Wallet A. One ML-DSA-65 key controls it. Later she restores her phrase in Wallet B. Both wallets support the same account types, but Alice has no record of which one she chose.
 
-**Address discovery and authority discovery are two distinct problems.** The proposed event helps Alice find the address and identify the original account type. She still needs to verify the current policy and obtain any required cosignatures.
+In this example, Wallet B can [look up the account through PACE](https://github.com/ethlabs-org/portable-account-core-interface/blob/6a9b85e6370002e0d211144f93aed26cdb58fbf0/ERC.md#how-a-wallet-imports-an-account) once it knows the actor ID, the hash of Alice’s public key. The [ERC-8499 signing path](https://github.com/johba37/ERCs/blob/de8aeac3923d1be05135ef8898e1a8fa7d4dff41/ERCS/erc-8499.md#key-path) includes the account type. Each type Wallet B tries therefore requires a different key.
 
-## Derive the discovery ID
+What if Wallet A could tell Wallet B which type to try first?
 
-Starting with the BIP-39 seed, the signer derives SLIP-0021 node `N` at the [ERC-8499 application secret path](https://github.com/johba37/ERCs/blob/de8aeac3923d1be05135ef8898e1a8fa7d4dff41/ERCS/erc-8499.md#account-secrets). Encode each label as ASCII and the account number as decimal without leading zeros.
+1. **Deploy.** With Alice’s consent, Wallet A publishes a discovery ID, the deployed address and the original account type in one event.
+2. **Look up.** Wallet B derives the same discovery ID for account number 0 without choosing a signing path. It queries the event and gets an address and the label `example.org/b`.
+3. **Check the address.** Wallet B recognizes the label, derives its initial public key at key index 0 and checks that the known factory predicts the advertised address.
+4. **Check authority.** Wallet B checks the PACE registration history and current permissions. If Alice’s key is still the sole admin with the expected authenticator, she can approve a payment.
 
-```text
-m / "SLIP-0028" / "60" / account / "pace-register" / "discovery"
-discoveryId = keccak256(Key(N))
-```
+The [single-key test](../../tests/test_experiment.py#L11-L28) follows this sequence and pays 42 wei on a local chain. It keeps a distinct signing label per type. Both wallet roles use the same test implementation.
 
-`Key(N)` is the final node’s 32 raw secret bytes. The signer exports only the 32-byte digest to the companion. The [SLIP-0028 draft](https://github.com/satoshilabs/slips/blob/f38cd4d893c04c65acfaf30e2f60819d73005ff3/slip-0028.md#path-structure) allows an application label here. `pace-register` is provisional. Signing paths stay unchanged.
+**A first joint test with Ethlabs.** Could one implementation deploy the account and another recover it with the test phrase, public account specifications and helper address? Compare the discovery ID, label, predicted address and actor ID. Then rotate the key and check that the original address still resolves while the old key can no longer pay.
 
-## Publish the hint
+## What changes with two signers?
 
-If the user opts in, the companion passes the ID and the original account type label to the deployment helper. The helper calls the factory and emits the event with the returned address in the same transaction.
+Suppose Alice’s account requires her ML-DSA-65 key and a secp256k1 cosigner. PACE records one actor ID for the ordered pair. Neither member ID finds that group in `ActorSet`. The same deployment event can still reveal the address and original type.
+
+**Address discovery and authority discovery are separate problems.** To verify the group, Wallet B still needs the public inputs, authenticators and their order. Both signers must approve the payment. If the cosigner data is missing, show the candidate as unverified.
+
+## Event and derivation
+
+The deployment helper calls the factory and emits the event with the returned address in the same transaction.
 
 ```solidity
 event AccountRegistered(
@@ -33,9 +39,18 @@ event AccountRegistered(
 );
 ```
 
-The log emitter is the helper. The `account` field identifies the candidate. The `recipe` field claims how the address was originally constructed. It says nothing about the current implementation or signing path. The [prototype](../test/Registration.sol) accepts caller-supplied values and can emit again for an existing account.
+The helper emits the log, so `account` explicitly names the candidate. `recipe` carries the claimed original account type label. The [prototype](../test/Registration.sol) accepts caller-supplied values and can emit again for an existing account. Anyone can copy an ID or supply a false label.
 
-## Public test vector
+Starting with the BIP-39 seed, the signer derives SLIP-0021 node `N` at the [ERC-8499 application secret path](https://github.com/johba37/ERCs/blob/de8aeac3923d1be05135ef8898e1a8fa7d4dff41/ERCS/erc-8499.md#account-secrets). Encode each label as ASCII and the account number as decimal without leading zeros.
+
+```text
+m / "SLIP-0028" / "60" / account / "pace-register" / "discovery"
+discoveryId = keccak256(Key(N))
+```
+
+`Key(N)` is the final node’s 32 raw secret bytes. The signer exports only the digest for this lookup. The [SLIP-0028 draft](https://github.com/satoshilabs/slips/blob/f38cd4d893c04c65acfaf30e2f60819d73005ff3/slip-0028.md#path-structure) allows an application label here. `pace-register` is provisional.
+
+### Public test vector
 
 Use 23 copies of `abandon` followed by `art`, an empty BIP-39 passphrase and account number `0`. The expected discovery ID is
 
@@ -43,36 +58,33 @@ Use 23 copies of `abandon` followed by `art`, an empty BIP-39 passphrase and acc
 0x47b0cc195ed6c427a286d28fc7a1a8ab2f109ff3cb22dd935fe3b499b59573fa
 ```
 
----
+### Lookup and fallback
 
-## Restore from the phrase
-
-1. **Find candidates.** For each account number being scanned, request its discovery ID from the signer. On each supported chain, query logs from the configured helper with the two topics below. The helper address and starting block must be available to a fresh wallet.
-2. **Check the claims.** Deduplicate by chain and account address. Keep conflicting labels visible. Use only locally supported account specifications. Where possible, reproduce the address from the creation inputs. Anyone can copy an ID. A match alone never establishes ownership.
-3. **Verify authority.** Check the current implementation, authenticators, all admin rows and the permissions for the requested action. Reconstruct any group ID with its ordered inputs. If cosigner data is missing, show the candidate as unverified and explain what is needed.
-4. **Continue normal recovery.** Check predicted addresses for funds and use [PACE actor discovery](https://github.com/ethlabs-org/portable-account-core-interface/blob/6a9b85e6370002e0d211144f93aed26cdb58fbf0/ERC.md#how-a-wallet-imports-an-account) where supported. An empty result cannot establish non-use. Bound log processing and extra key scans. Report failed or truncated searches as incomplete.
+For each account number, query the configured helper on each supported chain from its known starting block.
 
 ```text
 topics[0] = keccak256("AccountRegistered(bytes32,address,string)")
 topics[1] = discoveryId
 ```
 
-## What the experiment established
+Deduplicate by chain and address. Keep conflicting labels visible. Try only locally supported specifications. Verify current code, authenticators, all admin rows and permissions for the requested action independently of the event. Bound log processing and extra key scans. Report failed or truncated checks as incomplete.
+
+A hint can prioritize a type. An empty lookup cannot establish non-use. Continue ordinary recovery, including factory predictions for funded addresses that have never been deployed and PACE actor searches for replacement signers.
+
+## Limits observed in local trials
 
 | Situation | Recovery result |
 | --- | --- |
-| Hybrid admin | Neither member ID found the group. The tag revealed the address. Both signatures were required to pay. |
-| Rotation or code migration | The original hint still names the address. Read the current rules separately on each chain. |
-| Replacement phrase | The new phrase derives a different ID. In the single-key trial, the replacement signer found the account through `ActorSet`. |
 | Funded before deployment | There was no log. Factory prediction found the balance. |
-| Gap in allocation | A hint prompted a search past one missing key under account 0. It could not reveal account 2 when the scan stopped at account 1. |
+| Rotation or code migration | The hint still named the original address. Permissions differed by chain. |
+| Replacement phrase | The new phrase derived a different ID. The replacement signer found the account through `ActorSet`. |
+| Gap in allocation | A hint helped bridge one missing key under account 0. It could not reveal account 2 when the scan stopped at account 1. |
+| Hybrid admin | The hint revealed the address. Verifying the group required separately supplied inputs. |
 
-The [local trials](results.md) used known implementations. The wallet received the hybrid group inputs separately. It did not infer them from `recipe`.
+The [comparison trials](results.md) paired the event with a common signing label. The single-key test above exercises the event with a type-specific label independently of that comparison.
 
-## Decisions before proposing a standard
+## Questions for implementers
 
-- **Privacy.** The same phrase, passphrase and account number yield one ID across factories and chains. RPC providers also see lookup queries. Should we test a chain-specific ID or keep group information in a private backup instead?
-- **Emitter.** Should wallets rely on a known helper per chain, or should factories emit directly? How will another wallet identify supported emitters and versions?
-- **Recovery after handover.** Should an incoming signer be able to publish a new hint with consent? The old link remains public. For a hybrid account, what must the incoming signer still back up?
-
-**Recommendation.** Make publication opt-in. Before reserving a label, compare a public hint with a private backup of the group inputs. Have a second wallet attempt recovery with one member’s phrase and record which addresses it finds, which it can verify and what it exposes.
+- **Privacy.** Reusing the same phrase, passphrase and account number publicly links registrations across factories and chains. RPC providers also see queries. Would a chain-specific ID or a private backup be preferable?
+- **Emitter.** Should factories emit directly or use a known helper? How does a fresh wallet identify supported emitters and versions?
+- **Handover.** Should a replacement signer be able to publish a new hint with consent? The old link remains public.
