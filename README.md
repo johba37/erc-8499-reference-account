@@ -6,6 +6,10 @@ The example follows [ERC-8499 PR #2391](https://github.com/ethereum/ERCs/pull/23
 
 **Local testing only.** Use disposable words and local balances. The example runs real ML-DSA-65 verification in a custom Python-backed EVM precompile at `0x8499`. That address and the factory address are local fixtures. Never deploy or fund this account on a public network.
 
+## Compare recovery strategies
+
+Run `make experiment` to compare script-specific derivation, a shared PACE label and a shared label with a deployment event. The [experiment](pace/experiment/README.md) tests independent wallets, funded addresses without code, rotation, migration and a hybrid admin. See the [measured results](pace/experiment/results.md).
+
 ## Import an account with a replacement phrase
 
 Run `make pace-demo` with Git, Foundry and uv. The [PACE example](pace/README.md) creates an account, replaces its admin with a key from unrelated words, then finds it from those words alone. The new signer pays from the original address before migrating its code. The first run fetches pinned Git submodules.
